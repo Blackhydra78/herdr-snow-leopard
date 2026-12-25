@@ -44,7 +44,7 @@ if [ -z "$(principal)" ]; then
 fi
 i=0
 until [ -s "$DATOS/DevToolsActivePort" ]; do
-  i=$((i + 1)); [ $i -gt 100 ] && { echo "Chrome no arrancó. Cerrá esta ventana y probá de nuevo."; sleep 20; exit 1; }
+  i=$((i + 1)); [ $i -gt 100 ] && { echo "Chrome no arrancó, probá de nuevo. / Chrome did not start, try again."; sleep 20; exit 1; }
   sleep 0.1
 done
 "$CP" view "${1:-https://www.google.com}"

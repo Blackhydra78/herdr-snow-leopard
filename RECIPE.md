@@ -1,12 +1,12 @@
 # Snow Leopard
 
-A Mac from 2009 around your terminals: a light menu bar on top, one brushed window with the red, yellow and green lights, a violet aurora behind it, and the glass Dock with magnification and reflections. The yellow button pours the window into the Dock with the genie effect, and Flurry comes up when you leave. macOS only. The interface text is in Spanish.
+A Mac from 2009 around your terminals: a light menu bar on top, one brushed window with the red, yellow and green lights, a violet aurora behind it, and the glass Dock with magnification and reflections. The yellow button pours the window into the Dock with the genie effect, and Flurry comes up when you leave. macOS only. The interface is in English or Spanish.
 
 ![Snow Leopard](preview.png)
 
 ## What you see
 
-- **Menu bar**, 24 px, light grey gradient, Lucida Grande: a paw, the front program's name in bold, Archivo, Edición, Visualización, Ventana, Ayuda. On the right: the agents, Wi-Fi, volume, battery with its percentage, date and time, a magnifier.
+- **Menu bar**, 24 px, light grey gradient, Lucida Grande: a paw, the front program's name in bold, File, Edit, View, Window, Help. On the right: the agents, Wi-Fi, volume, battery with its percentage, date and time, a magnifier.
 - **Window**: the active tab with 16 px above and below and 12 px at the sides, radius 7, large shadow, a 24 px title bar (`#c9c9c9`, lighter without focus), the three lights on the left and "program — title" centered. The terminal is Menlo 14 on `#08080cdd`, so the wallpaper shows through.
 - **Dock**, 92 px, a glass shelf in perspective: search, new terminal, Claude and Codex if installed, browser, settings; a dashed line; one folder per space; a dashed line; one icon per tab; the trash. 46 px icons, 38 past 19 items, 30 past 26.
 - **Empty desktop**: the wallpaper and a "Macintosh HD" icon at the top right, when the only window is in the Dock.
@@ -25,6 +25,7 @@ A Mac from 2009 around your terminals: a light menu bar on top, one brushed wind
 
 - `layouts/snow-leopard.json`: a column of `menubar`, the stack `escritorio` (`main` with the active tab, `vacio`) and `dock`.
 - `mods/snow-leopard/`, one mod with roles in `props.role`: `menubar`, `window`, `dock`, `menu`, `alert`, `genio`, `saver`, `vacio`.
+- `idioma.js`: the code is written in Spanish, and this holds the English for each text. The layout option `idioma` picks `en` (default) or `es`.
 - Commands: `snow-leopard.minimizar`, `snow-leopard.restaurar`, `snow-leopard.saver`.
 - `herdr`: `spaces`, `panes`, `agents`, `run`, `exec`, `shared`, `openOverlay`, `knownAgents`, `layout`, `layoutOptions`, `nextCommand`; `tab.settle`, `tab.select`, `layout.select`, `pane.zoom`.
 - Programs it runs: `herdr-app shot` and `sips` (the genie's picture), `pmset`, `networksetup`, `ipconfig`, `osascript` (status icons and setting the volume), `ioreg` (idle time), `open`, `pgrep`, `pkill`, `rm` (its own pictures only), and `navegador.sh` for the browser.

@@ -1,4 +1,4 @@
 {
   "place": "none",
-  "palette": [{ "title": "Iniciar salvapantallas", "command": "snow-leopard.saver", "words": "screensaver protector flurry" }]
+  "palette": [{ "title": "Start Screen Saver", "command": "snow-leopard.saver", "words": "screensaver salvapantallas flurry" }]
 }

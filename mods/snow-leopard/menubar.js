@@ -6,6 +6,7 @@ import { div, svg } from "gpui-kit";
 import { h_flex } from "gpui-base";
 import { spaces, panes, agents, layouts, run, exec, shared, checking, window as appWindow } from "herdr";
 import { FONT, IMG, MOD, pic, own, programPic, openMenu, shortcut } from "./kit.js";
+import { t as tr } from "./idioma.js";
 
 const DIAS = ["dom", "lun", "mar", "mié", "jue", "vie", "sáb"];
 const BADGE = { blocked: "globo-rojo", done: "globo-verde", working: "globo-azul" };
@@ -77,23 +78,23 @@ export default class Menubar {
     const abrir = (label, panel) => ({ label, act: { open: `x-apple.systempreferences:${panel}` } });
     const out = [];
     if (wifi) {
-      const dice = !wifi.prendido ? "Wi-Fi: desactivado" : wifi.conectado ? "Wi-Fi: conectado" : "Wi-Fi: sin conexión";
-      out.push(this.estado("wifi", dice, () => [{ label: dice, off: true }, { sep: true }, abrir("Abrir preferencias de Red…", "com.apple.Network-Settings.extension")], glifo(wifi.conectado ? "m-wifi" : "m-wifi-no")));
+      const dice = !wifi.prendido ? tr("Wi-Fi: desactivado") : wifi.conectado ? tr("Wi-Fi: conectado") : tr("Wi-Fi: sin conexión");
+      out.push(this.estado("wifi", dice, () => [{ label: dice, off: true }, { sep: true }, abrir(tr("Abrir preferencias de Red…"), "com.apple.Network-Settings.extension")], glifo(wifi.conectado ? "m-wifi" : "m-wifi-no")));
     }
     if (volumen !== null && volumen !== undefined) {
-      const dice = volumen ? `Volumen: ${volumen}%` : "Sin sonido";
+      const dice = volumen ? tr("Volumen: {}%", volumen) : tr("Sin sonido");
       const poner = (label, n) => ({ label, on: volumen === n, act: { volumen: n } });
-      out.push(this.estado("vol", dice, () => [poner("Máximo", 100), poner("Alto", 75), poner("Medio", 50), poner("Bajo", 25), poner("Sin sonido", 0), { sep: true }, abrir("Abrir preferencias de Sonido…", "com.apple.Sound-Settings.extension")],
+      out.push(this.estado("vol", dice, () => [poner(tr("Máximo"), 100), poner(tr("Alto"), 75), poner(tr("Medio"), 50), poner(tr("Bajo"), 25), poner(tr("Sin sonido"), 0), { sep: true }, abrir(tr("Abrir preferencias de Sonido…"), "com.apple.Sound-Settings.extension")],
         glifo(`m-vol${volumen === 0 ? 0 : volumen < 34 ? 1 : volumen < 67 ? 2 : 3}`)));
     }
     if (b) {
       const poca = b.pct <= 20 && !b.enchufada;
-      const dice = b.cargando ? (b.queda && b.queda !== "0:00" ? `${b.queda} hasta completar la carga` : "Cargando") : b.enchufada ? "La batería no se está cargando" : b.queda ? `Quedan ${b.queda}` : "Calculando el tiempo restante…";
-      out.push(this.estado("bat", `Batería: ${b.pct}% — ${dice}`, () => [
-        { label: b.pct === 100 && b.enchufada ? "La batería está cargada" : dice, off: true },
-        { label: `Fuente de alimentación: ${b.enchufada ? "adaptador de corriente" : "batería"}`, off: true },
+      const dice = b.cargando ? (b.queda && b.queda !== "0:00" ? tr("{} hasta completar la carga", b.queda) : tr("Cargando")) : b.enchufada ? tr("La batería no se está cargando") : b.queda ? tr("Quedan {}", b.queda) : tr("Calculando el tiempo restante…");
+      out.push(this.estado("bat", tr("Batería: {}% — {}", b.pct, dice), () => [
+        { label: b.pct === 100 && b.enchufada ? tr("La batería está cargada") : dice, off: true },
+        { label: b.enchufada ? tr("Fuente de alimentación: adaptador de corriente") : tr("Fuente de alimentación: batería"), off: true },
         { sep: true },
-        abrir("Abrir preferencias de Batería…", "com.apple.Battery-Settings.extension"),
+        abrir(tr("Abrir preferencias de Batería…"), "com.apple.Battery-Settings.extension"),
       ],
         h_flex().relative().flex_none().items_center()
           .child(div().relative().flex_none().w(23).h(11).rounded(2).border_1().border_color("#222222").bg("#ffffff70")
@@ -113,46 +114,46 @@ export default class Menubar {
     const name = front?.mod ? "Herdr" : front?.program?.shell ? "Terminal" : (front?.program?.name ?? "Herdr");
     return [
       ["huella", null, () => [
-        { label: "Novedades de Herdr", act: { run: ["app.whats_new"] } },
+        { label: tr("Novedades de Herdr"), act: { run: ["app.whats_new"] } },
         { sep: true },
-        cmd("Preferencias…", "app.settings"),
-        { label: "Iniciar salvapantallas", act: { saver: true } },
+        cmd(tr("Preferencias…"), "app.settings"),
+        { label: tr("Iniciar salvapantallas"), act: { saver: true } },
         { sep: true },
-        ...layouts().map((l) => ({ label: `Diseño: ${l === MOD ? "Snow Leopard" : l === "win98" ? "Windows 98" : l === "main" ? "Herdr" : l}`, on: l === shared("layout"), act: { run: ["layout.switch", { name: l }] } })),
+        ...layouts().map((l) => ({ label: tr("Diseño: {}", l === MOD ? "Snow Leopard" : l === "win98" ? "Windows 98" : l === "main" ? "Herdr" : l), on: l === shared("layout"), act: { run: ["layout.switch", { name: l }] } })),
       ]],
-      ["app", name, () => [cmd("Ocultar Herdr", "app.hide"), cmd("Ocultar los demás", "app.hide_others"), { label: "Mostrar todo", act: { run: ["app.show_all"] } }, { sep: true }, cmd("Salir de Herdr", "app.quit")]],
-      ["archivo", "Archivo", () => [
-        cmd("Nueva pestaña", "tab.new"),
-        cmd("Nuevo espacio", "space.new"),
+      ["app", name, () => [cmd(tr("Ocultar Herdr"), "app.hide"), cmd(tr("Ocultar los demás"), "app.hide_others"), { label: tr("Mostrar todo"), act: { run: ["app.show_all"] } }, { sep: true }, cmd(tr("Salir de Herdr"), "app.quit")]],
+      ["archivo", tr("Archivo"), () => [
+        cmd(tr("Nueva pestaña"), "tab.new"),
+        cmd(tr("Nuevo espacio"), "space.new"),
         { sep: true },
-        cmd("Cambiar nombre de la pestaña…", "tab.rename"),
-        cmd("Cambiar nombre del espacio…", "space.rename"),
+        cmd(tr("Cambiar nombre de la pestaña…"), "tab.rename"),
+        cmd(tr("Cambiar nombre del espacio…"), "space.rename"),
         { sep: true },
-        { label: "Cerrar pestaña…", off: !tab, act: tab ? { ask: { title: `¿Cerrar la pestaña “${tab.name}”?`, detail: "Se terminan los programas que estén corriendo adentro.", yes: "Cerrar", command: ["tab.close", { id: tab.id, confirmed: true }] } } : null },
+        { label: tr("Cerrar pestaña…"), off: !tab, act: tab ? { ask: { title: tr("¿Cerrar la pestaña “{}”?", tab.name), detail: tr("Se terminan los programas que estén corriendo adentro."), yes: tr("Cerrar"), command: ["tab.close", { id: tab.id, confirmed: true }] } } : null },
       ]],
-      ["edicion", "Edición", () => [
-        { label: "Copiar", key: "⌘C", act: { run: ["terminal.copy"] } },
-        { label: "Pegar", key: "⌘V", act: { run: ["terminal.paste"] } },
-        { label: "Seleccionar todo", key: "⌘A", act: { run: ["terminal.select_all"] } },
+      ["edicion", tr("Edición"), () => [
+        { label: tr("Copiar"), key: "⌘C", act: { run: ["terminal.copy"] } },
+        { label: tr("Pegar"), key: "⌘V", act: { run: ["terminal.paste"] } },
+        { label: tr("Seleccionar todo"), key: "⌘A", act: { run: ["terminal.select_all"] } },
         { sep: true },
-        { label: "Buscar…", act: { run: ["terminal.search"] } },
+        { label: tr("Buscar…"), act: { run: ["terminal.search"] } },
       ]],
-      ["vista", "Visualización", () => [
-        cmd("Agrandar todo", "app.zoom_in"), cmd("Achicar todo", "app.zoom_out"), cmd("Tamaño normal", "app.zoom_reset"),
+      ["vista", tr("Visualización"), () => [
+        cmd(tr("Agrandar todo"), "app.zoom_in"), cmd(tr("Achicar todo"), "app.zoom_out"), cmd(tr("Tamaño normal"), "app.zoom_reset"),
         { sep: true },
-        cmd("Dividir a la derecha", "pane.split", { direction: "right" }, "pane.split:right"),
-        cmd("Dividir abajo", "pane.split", { direction: "down" }, "pane.split:down"),
-        cmd("Agrandar el panel", "pane.zoom"),
+        cmd(tr("Dividir a la derecha"), "pane.split", { direction: "right" }, "pane.split:right"),
+        cmd(tr("Dividir abajo"), "pane.split", { direction: "down" }, "pane.split:down"),
+        cmd(tr("Agrandar el panel"), "pane.zoom"),
       ]],
-      ["ventana", "Ventana", () => [
-        cmd("Minimizar Herdr", "window.minimize"),
-        { label: "Mandar la pestaña al Dock", off: !tab, act: { run: [`${MOD}.minimizar`] } },
+      ["ventana", tr("Ventana"), () => [
+        cmd(tr("Minimizar Herdr"), "window.minimize"),
+        { label: tr("Mandar la pestaña al Dock"), off: !tab, act: { run: [`${MOD}.minimizar`] } },
         { sep: true },
         ...(s?.tabs ?? []).slice(0, 12).map((t) => ({ label: t.name, on: t.active, act: { run: t.active ? [`${MOD}.restaurar`] : ["tab.select", { id: t.id }] } })),
         { sep: true },
-        ...all.slice(0, 12).map((x) => ({ label: `Espacio: ${x.name}`, on: x.active, act: { run: ["space.select", { id: x.id }] } })),
+        ...all.slice(0, 12).map((x) => ({ label: tr("Espacio: {}", x.name), on: x.active, act: { run: ["space.select", { id: x.id }] } })),
       ]],
-      ["ayuda", "Ayuda", () => [cmd("Atajos de teclado", "app.help"), cmd("Todos los comandos", "app.palette")]],
+      ["ayuda", tr("Ayuda"), () => [cmd(tr("Atajos de teclado"), "app.help"), cmd(tr("Todos los comandos"), "app.palette")]],
     ];
   }
 
@@ -174,7 +175,7 @@ export default class Menubar {
         })
         .child(label ?? pic("huella", 17)));
     const tray = agents().slice(0, 8).map((a) =>
-      own(div().id(`ag-${a.address}`).relative().flex_none().w(18).h(18).tooltip(`${a.program?.name ?? "Agente"}: ${ESTADO[a.status] ?? a.status} — ${a.space_name}, ${a.tab_name}`).on_click(() => run("agent.focus", { terminal: a.address })))
+      own(div().id(`ag-${a.address}`).relative().flex_none().w(18).h(18).tooltip(`${a.program?.name ?? tr("Agente")}: ${ESTADO[a.status] ? tr(ESTADO[a.status]) : a.status} — ${a.space_name}, ${a.tab_name}`).on_click(() => run("agent.focus", { terminal: a.address })))
         .child(programPic(a.program, 18))
         .when(Boolean(BADGE[a.status]), (el) => el.child(div().absolute().right(-3).bottom(-2).child(pic(BADGE[a.status], 9)).when(a.status !== "done", (b) => b.loop("opacity", { from: 0.35, to: 1, period: a.status === "blocked" ? 700 : 1600 })))));
     const d = this.now;
@@ -187,8 +188,8 @@ export default class Menubar {
       .child(div().flex_1())
       .child(h_flex().relative().flex_none().gap(9).items_center().children(tray)      )
       .child(h_flex().relative().flex_none().h_full().pl(8).items_center().children(this.estados())
-        .child(div().px(6).child(`${DIAS[d.getDay()]} ${d.getDate()}  ${d.getHours()}:${String(d.getMinutes()).padStart(2, "0")}`))
-        .child(own(h_flex().id("me-lupa").h_full().px(7).items_center().tooltip("Buscar en Herdr").hover((s) => s.bg("#2a6fdb").text_color("#ffffff")).on_click(() => run("app.palette")))
+        .child(div().px(6).child(`${tr(DIAS[d.getDay()])} ${d.getDate()}  ${d.getHours()}:${String(d.getMinutes()).padStart(2, "0")}`))
+        .child(own(h_flex().id("me-lupa").h_full().px(7).items_center().tooltip(tr("Buscar en Herdr")).hover((s) => s.bg("#2a6fdb").text_color("#ffffff")).on_click(() => run("app.palette")))
           .child(svg(`${IMG}/m-lupa.svg`).flex_none().w(14).h(14))));
   }
 }

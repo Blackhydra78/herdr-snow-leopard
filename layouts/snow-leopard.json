@@ -6,14 +6,18 @@
   "titlebar": "none", "traffic_lights": [8, 6],
   "preview": "layouts/snow-leopard.svg",
   "options": {
+    "idioma": {
+      "kind": "choice", "label": "Language", "default": "en",
+      "choices": [ { "value": "en", "label": "English" }, { "value": "es", "label": "Español" } ]
+    },
     "fondo": {
-      "kind": "choice", "label": "Fondo de pantalla", "default": "aurora",
+      "kind": "choice", "label": "Wallpaper", "default": "aurora",
       "choices": [ { "value": "aurora", "label": "Aurora" }, { "value": "aqua", "label": "Aqua" } ],
       "set": { "aqua": { "root": { "background": { "image": "mods/snow-leopard/img/aqua.png", "fit": "cover" } } } }
     },
     "salvapantallas": {
-      "kind": "choice", "label": "Salvapantallas", "description": "Arranca cuando no se toca la compu y Herdr está al frente.", "default": "5",
-      "choices": [ { "value": "no", "label": "Nunca" }, { "value": "5", "label": "5 min" }, { "value": "15", "label": "15 min" } ]
+      "kind": "choice", "label": "Screen saver", "description": "Starts when the computer is idle and Herdr is in front.", "default": "5",
+      "choices": [ { "value": "no", "label": "Never" }, { "value": "5", "label": "5 min" }, { "value": "15", "label": "15 min" } ]
     }
   },
   "children": [

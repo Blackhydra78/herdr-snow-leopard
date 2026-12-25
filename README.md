@@ -16,7 +16,7 @@ Then, for the real Flurry (needs Apple's Command Line Tools):
 ~/.config/herdr-app/mods/snow-leopard/flurry/compilar.sh
 ```
 
-`ctrl-shift-l` switches between layouts. macOS only; the interface is in Spanish.
+`ctrl-shift-l` switches between layouts. macOS only. The interface is in English; Spanish is a layout option (Language).
 
 [RECIPE.md](RECIPE.md) says what each part does, which programs it runs, and what to watch out for.
 

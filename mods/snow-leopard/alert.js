@@ -3,6 +3,7 @@ import { div } from "gpui-kit";
 import { h_flex, v_flex } from "gpui-base";
 import { props, run, closeOverlay } from "herdr";
 import { FONT, pic, shade } from "./kit.js";
+import { t as tr } from "./idioma.js";
 
 export default class Alert {
   init(cx) {
@@ -29,7 +30,7 @@ export default class Alert {
       .child(h_flex().flex_1().gap(16).items_start().child(pic("inicio", 56))
         .child(v_flex().flex_1().min_w(0).gap(7).child(div().text_size(13).font_weight(700).child(p.title ?? "")).child(div().text_size(11.5).child(p.detail ?? ""))))
       .child(h_flex().flex_none().justify_end().gap(11).text_size(13)
-        .child(btn("no", "Cancelar", false, () => closeOverlay(props().overlay)))
-        .child(btn("si", p.yes ?? "Aceptar", true, () => this.yes())));
+        .child(btn("no", tr("Cancelar"), false, () => closeOverlay(props().overlay)))
+        .child(btn("si", p.yes ?? tr("Aceptar"), true, () => this.yes())));
   }
 }

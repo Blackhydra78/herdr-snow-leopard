@@ -5,6 +5,7 @@ import { div } from "gpui-kit";
 import { h_flex } from "gpui-base";
 import { spaces, panes, agents, run, exec, shared, nextCommand, knownAgents, checking, layoutOptions, layout, setShared, openOverlay, appHome, home, window as appWindow } from "herdr";
 import { MOD, FONT, pic, shade, own, programPic, openMenu, startSaver, stopSaver } from "./kit.js";
+import { t as tr } from "./idioma.js";
 
 // Lo minimizado: { pestaña: imagen }. Con una sola pestaña no hay otra que
 // mostrar, así que se muestra el escritorio (la pila "escritorio" del diseño).
@@ -17,7 +18,7 @@ function vacio(n = layout()) {
 }
 
 // El navegador es un Chrome aparte (navegador.sh), no el de siempre.
-const NAVEGADOR = () => ({ name: "Navegador", argv: [`${appHome()}/mods/${MOD}/navegador.sh`] });
+const NAVEGADOR = () => ({ name: tr("Navegador"), argv: [`${appHome()}/mods/${MOD}/navegador.sh`] });
 
 const BADGE = { blocked: "globo-rojo", done: "globo-verde", working: "globo-azul" };
 
@@ -116,7 +117,7 @@ export default class Dock {
   async navegador() {
     const hay = await exec("test", ["-x", `${home()}/.local/share/chrome-pane/bin/chrome-pane`]).then((r) => r.code === 0, () => false);
     if (!hay) return void exec("open", ["https://www.google.com"]).catch(() => {});
-    const id = spaces().find((x) => x.active)?.tabs.find((t) => t.name === "Navegador" || panes().some((p) => p.tab === t.id && p.program?.name === "Chrome"))?.id;
+    const id = spaces().find((x) => x.active)?.tabs.find((t) => t.name === tr("Navegador") || panes().some((p) => p.tab === t.id && p.program?.name === "Chrome"))?.id;
     if (!id) return run("tab.new", NAVEGADOR());
     if (id !== this.activa()?.id || vacio()) this.mostrar(id);
   }
@@ -144,36 +145,36 @@ export default class Dock {
     const s = all.find((x) => x.active);
     const lead = (id) => { const l = panes().filter((p) => p.tab === id); return l.find((p) => p.program?.agent) ?? l.find((p) => p.focused) ?? l[0]; };
     const items = [
-      { id: "inicio", tip: "Buscar en Herdr", art: "inicio", go: () => run("app.palette") },
-      { id: "term", tip: "Terminal nueva", art: "terminal", go: () => run("tab.new", {}) },
-      ...this.agents.map((a) => ({ id: a.key, tip: `${a.name} nuevo`, prog: a, go: () => run("tab.new", { argv: a.run }) })),
-      { id: "web", tip: "Navegador", art: "web", go: () => this.navegador(),
+      { id: "inicio", tip: tr("Buscar en Herdr"), art: "inicio", go: () => run("app.palette") },
+      { id: "term", tip: tr("Terminal nueva"), art: "terminal", go: () => run("tab.new", {}) },
+      ...this.agents.map((a) => ({ id: a.key, tip: tr("{} nuevo", a.name), prog: a, go: () => run("tab.new", { argv: a.run }) })),
+      { id: "web", tip: tr("Navegador"), art: "web", go: () => this.navegador(),
         menu: () => [
-          { label: "Ventana nueva", act: { run: ["tab.new", NAVEGADOR()] } },
-          { label: "Abrir el Chrome de siempre", act: { open: "/Applications/Google Chrome.app" } },
+          { label: tr("Ventana nueva"), act: { run: ["tab.new", NAVEGADOR()] } },
+          { label: tr("Abrir el Chrome de siempre"), act: { open: "/Applications/Google Chrome.app" } },
         ] },
-      { id: "ajustes", tip: "Preferencias", art: "ajustes", go: () => run("app.settings", {}) },
+      { id: "ajustes", tip: tr("Preferencias"), art: "ajustes", go: () => run("app.settings", {}) },
       { sep: true },
       ...all.map((x) => ({
         id: `s-${x.id}`, tip: x.name, art: "carpeta", lit: x.active, status: x.status, go: () => run("space.select", { id: x.id }),
         menu: () => [
-          { label: "Abrir", act: { run: ["space.select", { id: x.id }] } },
-          { label: "Nueva pestaña acá", act: { run: ["tab.new", { space: x.id }] } },
+          { label: tr("Abrir"), act: { run: ["space.select", { id: x.id }] } },
+          { label: tr("Nueva pestaña acá"), act: { run: ["tab.new", { space: x.id }] } },
           { sep: true },
-          { label: "Cambiar nombre…", act: { run: ["space.rename", { id: x.id }] } },
+          { label: tr("Cambiar nombre…"), act: { run: ["space.rename", { id: x.id }] } },
         ],
       })),
       { sep: true },
       ...(s?.tabs ?? []).map((t) => ({
         id: `t-${t.id}`, tip: t.name, prog: lead(t.id)?.program ?? null, win: true, lit: t.active && !t.settled && !escondida, faded: t.settled || (t.active && escondida), status: t.status, go: () => this.mostrar(t.id),
         menu: () => [
-          { label: "Mostrar", act: { run: t.active ? [`${MOD}.restaurar`] : ["tab.select", { id: t.id }] } },
-          { label: "Cambiar nombre…", act: { run: ["tab.rename", { id: t.id }] } },
+          { label: tr("Mostrar"), act: { run: t.active ? [`${MOD}.restaurar`] : ["tab.select", { id: t.id }] } },
+          { label: tr("Cambiar nombre…"), act: { run: ["tab.rename", { id: t.id }] } },
           { sep: true },
-          { label: "Cerrar…", act: { ask: { title: `¿Cerrar la pestaña “${t.name}”?`, detail: "Se terminan los programas que estén corriendo adentro.", yes: "Cerrar", command: ["tab.close", { id: t.id, confirmed: true }] } } },
+          { label: tr("Cerrar…"), act: { ask: { title: tr("¿Cerrar la pestaña “{}”?", t.name), detail: tr("Se terminan los programas que estén corriendo adentro."), yes: tr("Cerrar"), command: ["tab.close", { id: t.id, confirmed: true }] } } },
         ],
       })),
-      { id: "papelera", tip: "Papelera", art: "papelera", go: () => exec("open", [`${home()}/.Trash`]).catch(() => {}) },
+      { id: "papelera", tip: tr("Papelera"), art: "papelera", go: () => exec("open", [`${home()}/.Trash`]).catch(() => {}) },
     ];
     // Con muchas cosas abiertas, los íconos se achican para entrar.
     const n = items.length;
