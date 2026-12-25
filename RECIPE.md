@@ -1,8 +1,8 @@
-# Snow Leopard
+# Snow Leopard 2009
 
 A Mac from 2009 around your terminals: a light menu bar on top, one brushed window with the red, yellow and green lights, a violet aurora behind it, and the glass Dock with magnification and reflections. The yellow button pours the window into the Dock with the genie effect, and Flurry comes up when you leave. macOS only. The interface is in English or Spanish.
 
-![Snow Leopard](preview.png)
+![Snow Leopard 2009](preview.png)
 
 ## What you see
 

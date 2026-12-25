@@ -119,7 +119,7 @@ export default class Menubar {
         cmd(tr("Preferencias…"), "app.settings"),
         { label: tr("Iniciar salvapantallas"), act: { saver: true } },
         { sep: true },
-        ...layouts().map((l) => ({ label: tr("Diseño: {}", l === MOD ? "Snow Leopard" : l === "win98" ? "Windows 98" : l === "main" ? "Herdr" : l), on: l === shared("layout"), act: { run: ["layout.switch", { name: l }] } })),
+        ...layouts().map((l) => ({ label: tr("Diseño: {}", l === MOD ? "Snow Leopard 2009" : l === "win98" ? "Windows 98" : l === "main" ? "Herdr" : l), on: l === shared("layout"), act: { run: ["layout.switch", { name: l }] } })),
       ]],
       ["app", name, () => [cmd(tr("Ocultar Herdr"), "app.hide"), cmd(tr("Ocultar los demás"), "app.hide_others"), { label: tr("Mostrar todo"), act: { run: ["app.show_all"] } }, { sep: true }, cmd(tr("Salir de Herdr"), "app.quit")]],
       ["archivo", tr("Archivo"), () => [

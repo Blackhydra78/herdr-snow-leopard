@@ -1,4 +1,4 @@
-# Snow Leopard for Herdr
+# Snow Leopard 2009 for Herdr
 
 A layout for the [Herdr](https://herdr.dev) desktop app that looks like a Mac from 2009: menu bar, glass Dock, genie effect and the Flurry screen saver.
 
