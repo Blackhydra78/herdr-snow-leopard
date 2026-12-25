@@ -1,0 +1,32 @@
+{
+  "id": "root", "type": "column",
+  "background": { "image": "mods/snow-leopard/img/aurora.png", "fit": "cover" },
+  "theme": "snow-leopard", "font": "Menlo", "font_size": 14, "ui_font": "Lucida Grande",
+  "terminal_padding": [8, 6], "terminal_opacity": 0.0,
+  "titlebar": "none", "traffic_lights": [8, 6],
+  "preview": "layouts/snow-leopard.svg",
+  "options": {
+    "fondo": {
+      "kind": "choice", "label": "Fondo de pantalla", "default": "aurora",
+      "choices": [ { "value": "aurora", "label": "Aurora" }, { "value": "aqua", "label": "Aqua" } ],
+      "set": { "aqua": { "root": { "background": { "image": "mods/snow-leopard/img/aqua.png", "fit": "cover" } } } }
+    },
+    "salvapantallas": {
+      "kind": "choice", "label": "Salvapantallas", "description": "Arranca cuando no se toca la compu y Herdr está al frente.", "default": "5",
+      "choices": [ { "value": "no", "label": "Nunca" }, { "value": "5", "label": "5 min" }, { "value": "15", "label": "15 min" } ]
+    }
+  },
+  "children": [
+    { "id": "menubar", "type": "block", "size": { "px": 24 }, "window_drag": true,
+      "content": { "mod": "snow-leopard", "props": { "role": "menubar" } } },
+    { "id": "escritorio", "type": "stack", "active": "main", "children": [
+    { "id": "main", "type": "block", "padding": [16, 12],
+      "content": { "tab": "active", "pane": {
+        "header": { "content": { "mod": "snow-leopard", "props": { "role": "window" } }, "reveal": "always", "height": 24, "position": "top" },
+        "background": "#08080cdd", "border": { "width": 1, "color": "#00000090" }, "focus": { "width": 1, "color": "#000000b0" },
+        "radius": 7, "shadow": "lg", "gap": 12, "lone": true } } },
+      { "id": "vacio", "type": "block", "window_drag": true, "content": { "mod": "snow-leopard", "props": { "role": "vacio" } } } ] },
+    { "id": "dock", "type": "block", "size": { "px": 92 }, "window_drag": true,
+      "content": { "mod": "snow-leopard", "props": { "role": "dock" } } }
+  ]
+}
