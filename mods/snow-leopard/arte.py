@@ -54,7 +54,10 @@ def iconos():
     fb='<path d="M12 32a7 7 0 0 1 7-7h28l10 11h52a7 7 0 0 1 7 7v60a7 7 0 0 1-7 7H19a7 7 0 0 1-7-7z" fill="url(#a)" stroke="#2f6da8" stroke-width="2"/><path d="M12 50h104v53a7 7 0 0 1-7 7H19a7 7 0 0 1-7-7z" fill="url(#b)" stroke="#2f6da8" stroke-width="2"/><path d="M14 53h100" stroke="#fff" stroke-opacity=".7" stroke-width="2.5"/>'
     save('carpeta',fd,fb,ref=True)
     save('ventana',lg('v',(0,'#2c2f36'),(1,'#07080a'))+lg('h',(0,'#f1f1f1'),(1,'#b5b5b5')),'<rect x="10" y="22" width="108" height="86" rx="7" fill="url(#v)" stroke="#d5d8de" stroke-width="2"/><path d="M11 40V29a6 6 0 0 1 6-6h94a6 6 0 0 1 6 6v11z" fill="url(#h)"/><circle cx="21" cy="31.5" r="4" fill="#ee5a50"/><circle cx="33" cy="31.5" r="4" fill="#f5bd3c"/><circle cx="45" cy="31.5" r="4" fill="#5fc346"/>',ref=True)
-    save('web',rg('w',(0,'#d9f1ff'),(.55,'#5fb2ee'),(1,'#1b5fae'),cx=.38,cy=.3,r=.8)+GL,'<circle cx="64" cy="64" r="55" fill="url(#w)" stroke="#c9ced6" stroke-width="5"/><g fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="2.6"><ellipse cx="64" cy="64" rx="23" ry="52"/><path d="M12 64h104M64 12v104M19 40c28 11 62 11 90 0M19 88c28-11 62-11 90 0"/></g><ellipse cx="64" cy="36" rx="40" ry="22" fill="url(#gl)"/>',ref=True)
+    pica='<path d="M0-17C5-8 16-3 16 6c0 8-10 10-14 4 0 5 2 8 5 10h-14c3-2 5-5 5-10-4 6-14 4-14-4C-16-3-5-8 0-17z" fill="#17181c"/>'
+    cor='<path d="M0 17C-5 8-16 2-16-7c0-9 12-11 16-2 4-9 16-7 16 2C16 2 5 8 0 17z" fill="#d3201a"/>'
+    nai=lambda a,x,p:f'<g transform="translate({x} 66) rotate({a})"><rect x="-29" y="-42" width="58" height="84" rx="7" fill="url(#n)" stroke="#7d828b" stroke-width="2"/>{p}</g>'
+    save('naipes',lg('n',(0,'#ffffff'),(1,'#d9dde3')),nai(-13,46,cor)+nai(11,80,pica),ref=True)
     for n,(c1,c2,c3,ring,g) in {'rojo':('#ffd9d2','#f0564a','#b3190f','#8c1a12','M9 9l6 6M15 9l-6 6'),'amarillo':('#fff3c9','#f6b92f','#c07c05','#93640b','M8 12h8'),'verde':('#e4ffd4','#5fc23e','#22820f','#256b17','M12 8v8M8 12h8'),'gris':('#ffffff','#d2d2d2','#a4a4a4','#8a8a8a','')}.items():
         ds=rg('c',(0,c1),(.45,c2),(1,c3),cx=.5,cy=.85,r=.95)+lg('s',(0,'#fff',.95),(1,'#fff',.1))
         cu=f'<circle cx="12" cy="12" r="10" fill="url(#c)" stroke="{ring}" stroke-width="1.4"/><ellipse cx="12" cy="7" rx="5.8" ry="3.7" fill="url(#s)"/>'

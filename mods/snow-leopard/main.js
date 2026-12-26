@@ -4,6 +4,7 @@
 //   alert    el aviso antes de cerrar           saver   el salvapantallas
 //   genio    la ventana yendo al Dock, o volviendo
 //   vacio    el escritorio cuando no hay ventana a la vista
+//   solitario  el juego, en una ventana flotante
 import { View, div } from "gpui-kit";
 import { props } from "herdr";
 import Menubar from "./menubar.js";
@@ -14,8 +15,9 @@ import Alert from "./alert.js";
 import Saver from "./saver.js";
 import Genio from "./genio.js";
 import Escritorio from "./escritorio.js";
+import Solitario from "./solitario.js";
 
-const ROLES = { menubar: Menubar, dock: Dock, window: PaneWindow, menu: Menu, alert: Alert, saver: Saver, genio: Genio, vacio: Escritorio };
+const ROLES = { menubar: Menubar, dock: Dock, window: PaneWindow, menu: Menu, alert: Alert, saver: Saver, genio: Genio, vacio: Escritorio, solitario: Solitario };
 
 export default class SnowLeopard extends View {
   init(p, cx) {

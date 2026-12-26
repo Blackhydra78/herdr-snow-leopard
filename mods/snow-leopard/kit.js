@@ -52,8 +52,21 @@ export function perform(act) {
   if (act.run) run(act.run[0], act.run[1] ?? {});
   if (act.ask) ask(act.ask);
   if (act.saver) startSaver();
+  if (act.sol) setShared("leopard.sol.req", { ...act.sol, t: Date.now() });
   if (typeof act.volumen === "number") exec("osascript", ["-e", `set volume output volume ${act.volumen} ${act.volumen ? "without" : "with"} output muted`]).then(() => setShared("leopard.leer", Date.now())).catch(() => {});
   if (act.open) exec("open", [act.open]).catch(() => {});
+}
+
+// La ventana del solitario: { id, min }, o null si está cerrada. Minimizada
+// sigue abierta sin dibujar nada, así la partida no se pierde.
+export const SOL = "leopard.sol";
+export function solitario(que = "abrir") {
+  const s = shared(SOL);
+  if (que === "cerrar") {
+    setShared(SOL, null);
+    if (s) closeOverlay(s.id);
+  } else if (s) setShared(SOL, { ...s, min: que === "min" });
+  else if (que === "abrir") setShared(SOL, { id: openOverlay({ mod: MOD, kind: "window", frame: "none", key: "solitario", props: { role: "solitario" } }), min: false });
 }
 
 /** Pregunta antes de cerrar algo que tiene programas adentro. */

@@ -4,7 +4,7 @@
 import { div } from "gpui-kit";
 import { h_flex } from "gpui-base";
 import { spaces, panes, agents, run, exec, shared, nextCommand, knownAgents, checking, layoutOptions, layout, setShared, openOverlay, appHome, home, window as appWindow } from "herdr";
-import { MOD, FONT, pic, shade, own, programPic, openMenu, startSaver, stopSaver } from "./kit.js";
+import { MOD, FONT, pic, shade, own, programPic, openMenu, startSaver, stopSaver, SOL, solitario } from "./kit.js";
 import { t as tr } from "./idioma.js";
 
 // Lo minimizado: { pestaña: imagen }. Con una sola pestaña no hay otra que
@@ -17,9 +17,6 @@ function vacio(n = layout()) {
   return (n?.children ?? []).some((c) => vacio(c));
 }
 
-// El navegador es un Chrome aparte (navegador.sh), no el de siempre.
-const NAVEGADOR = () => ({ name: tr("Navegador"), argv: [`${appHome()}/mods/${MOD}/navegador.sh`] });
-
 const BADGE = { blocked: "globo-rojo", done: "globo-verde", working: "globo-azul" };
 
 export default class Dock {
@@ -28,6 +25,8 @@ export default class Dock {
     this.over = -1;
     this.agents = [];
     if (checking()) return;
+    // Una ventana de solitario de antes de arrancar ya no existe.
+    setShared(SOL, null);
     cx.spawn(async (cx) => {
       try {
         this.agents = (await knownAgents()).filter((a) => a.installed && ["claude", "codex"].includes(a.key));
@@ -38,6 +37,8 @@ export default class Dock {
       for (;;) {
         const c = await nextCommand();
         if (c === "saver") startSaver();
+        if (c === "solitario") solitario();
+        if (c === "solitario_cerrar") solitario("cerrar");
         if (c === "minimizar") await this.minimizar().catch(() => {});
         if (c === "restaurar") this.mostrar(spaces().find((x) => x.active)?.tabs.find((t) => t.active)?.id);
       }
@@ -113,15 +114,6 @@ export default class Dock {
     }
   }
 
-  /** Si ya hay un navegador abierto en este espacio, lo muestra; si no, abre uno. Sin chrome-pane, el de la Mac. */
-  async navegador() {
-    const hay = await exec("test", ["-x", `${home()}/.local/share/chrome-pane/bin/chrome-pane`]).then((r) => r.code === 0, () => false);
-    if (!hay) return void exec("open", ["https://www.google.com"]).catch(() => {});
-    const id = spaces().find((x) => x.active)?.tabs.find((t) => t.name === tr("Navegador") || panes().some((p) => p.tab === t.id && p.program?.name === "Chrome"))?.id;
-    if (!id) return run("tab.new", NAVEGADOR());
-    if (id !== this.activa()?.id || vacio()) this.mostrar(id);
-  }
-
   async idle() {
     const min = Number(layoutOptions().salvapantallas);
     const w = appWindow();
@@ -144,14 +136,16 @@ export default class Dock {
     this.vista = activa;
     const s = all.find((x) => x.active);
     const lead = (id) => { const l = panes().filter((p) => p.tab === id); return l.find((p) => p.program?.agent) ?? l.find((p) => p.focused) ?? l[0]; };
+    const sol = shared(SOL);
     const items = [
       { id: "inicio", tip: tr("Buscar en Herdr"), art: "inicio", go: () => run("app.palette") },
       { id: "term", tip: tr("Terminal nueva"), art: "terminal", go: () => run("tab.new", {}) },
       ...this.agents.map((a) => ({ id: a.key, tip: tr("{} nuevo", a.name), prog: a, go: () => run("tab.new", { argv: a.run }) })),
-      { id: "web", tip: tr("Navegador"), art: "web", go: () => this.navegador(),
+      { id: "sol", tip: tr("Solitario"), art: "naipes", lit: Boolean(sol) && !sol.min, faded: Boolean(sol?.min), go: () => solitario(),
         menu: () => [
-          { label: tr("Ventana nueva"), act: { run: ["tab.new", NAVEGADOR()] } },
-          { label: tr("Abrir el Chrome de siempre"), act: { open: "/Applications/Google Chrome.app" } },
+          { label: tr("Abrir"), act: { run: [`${MOD}.solitario`] } },
+          { label: tr("Repartir de nuevo"), off: !sol, act: { sol: { cmd: "repartir" } } },
+          { label: tr("Cerrar"), off: !sol, act: { run: [`${MOD}.solitario_cerrar`] } },
         ] },
       { id: "ajustes", tip: tr("Preferencias"), art: "ajustes", go: () => run("app.settings", {}) },
       { sep: true },

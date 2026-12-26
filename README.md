@@ -1,6 +1,6 @@
 # Snow Leopard 2009 for Herdr
 
-A layout for the [Herdr](https://herdr.dev) desktop app that looks like a Mac from 2009: menu bar, glass Dock, genie effect and the Flurry screen saver.
+A layout for the [Herdr](https://herdr.dev) desktop app that looks like a Mac from 2009: menu bar, glass Dock, genie effect, Solitaire and the Flurry screen saver.
 
 ![Preview](preview.png)
 
@@ -27,6 +27,6 @@ Aurora and Aqua are drawn by `arte.py`. Apple's own wallpaper is not included, b
 ## Credits
 
 - Flurry by Calum Robinson, BSD license: [calumr/flurry](https://github.com/calumr/flurry). See `mods/snow-leopard/flurry/LICENCIA.txt`.
-- Optional browser: [jeffarese/chrome-pane](https://github.com/jeffarese/chrome-pane), installed separately.
+- Solitaire: `mods/snow-leopard/solitario.js` is adapted from the Windows 98 layout that ships with [Herdr](https://github.com/herdrdev/herdr-app), Apache License 2.0. See `LICENSE-APACHE`. The cards are drawn for this layout by `naipes.py`.
 
 Everything else is MIT. Not affiliated with Apple; Mac OS X and Snow Leopard are its trademarks.
